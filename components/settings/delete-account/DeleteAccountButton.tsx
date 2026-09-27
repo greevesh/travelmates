@@ -1,9 +1,13 @@
 import { View, StyleSheet, Text, Pressable } from 'react-native'
 import { Icon } from 'react-native-paper'
 
-export default function DeleteAccountButton() {
+interface IDeleteAccountButtonProps {
+  onPress: () => void
+}
+
+export default function DeleteAccountButton({ onPress }: IDeleteAccountButtonProps) {
     return (
-        <Pressable style={styles.container} >
+        <Pressable onPress={onPress} style={styles.container} >
           <View style={styles.btn}>
             <Icon size={20} source="account-remove" color='#fff' />
             <Text style={styles.text}>Delete account</Text>

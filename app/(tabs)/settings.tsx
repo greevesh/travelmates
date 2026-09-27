@@ -1,11 +1,14 @@
-import { StyleSheet, Animated, Text, View } from 'react-native'
-import { useEffect, useRef } from 'react'
+import { StyleSheet, Animated, View } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
 import SignOutButton from '@/components/auth/SignOutButton'
 import UserInfo from '@/components/settings/UserInfo'
-import DeleteAccountButton from '@/components/settings/DeleteAccountButton'
+import DeleteAccountButton from '@/components/settings/delete-account/DeleteAccountButton'
+import WithModal from '@/components/hoc/WithModal'
+import DeleteConfirmation from '@/components/settings/delete-account/DeleteConfirmation'
 
-export default function Tab() {
+export default function Tab() {  
   const slideAnim = useRef(new Animated.Value(1000)).current
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     Animated.timing(slideAnim, {
@@ -19,7 +22,10 @@ export default function Tab() {
       <Animated.View style={[styles.container, { transform: [{ translateX: slideAnim }] }]}>
         <UserInfo />
         <View style={styles.spacer} />
-        <DeleteAccountButton />
+        <DeleteAccountButton onPress={() => setVisible(true)} />
+        <WithModal visible={visible} onClose={() => setVisible(false)}>
+          <DeleteConfirmation onCancel={() => console.log('cancel')} onDelete={() => console.log('delete')} />
+        </WithModal>
         <SignOutButton />
       </Animated.View>
   )
