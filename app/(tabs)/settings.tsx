@@ -2,6 +2,7 @@ import { StyleSheet, Animated, Text, View } from 'react-native'
 import { useEffect, useRef } from 'react'
 import SignOutButton from '@/components/auth/SignOutButton'
 import UserInfo from '@/components/settings/UserInfo'
+import DeleteAccountButton from '@/components/settings/DeleteAccountButton'
 
 export default function Tab() {
   const slideAnim = useRef(new Animated.Value(1000)).current
@@ -18,6 +19,7 @@ export default function Tab() {
       <Animated.View style={[styles.container, { transform: [{ translateX: slideAnim }] }]}>
         <UserInfo />
         <View style={styles.spacer} />
+        <DeleteAccountButton />
         <SignOutButton />
       </Animated.View>
   )
