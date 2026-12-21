@@ -24,7 +24,7 @@ export default function Tab() {
         <View style={styles.spacer} />
         <DeleteAccountButton onPress={() => setVisible(true)} />
         <WithModal visible={visible} onClose={() => setVisible(false)}>
-          <DeleteConfirmation onCancel={() => console.log('cancel')} onDelete={() => console.log('delete')} />
+          <DeleteConfirmation onCancel={() => setVisible(false)} onDelete={() => console.log('delete')} />
         </WithModal>
         <SignOutButton />
       </Animated.View>
