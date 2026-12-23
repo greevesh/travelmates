@@ -10,6 +10,7 @@ import axios from 'axios'
 import { currentUserEndpoint } from '@/consts/api'
 import { handleSignOut, withAuthRetry } from '@/utils/auth'
 import { handleError } from '@/utils/errorHandler'
+import PrivacyPolicyLink from '@/components/settings/PrivacyPolicyLink'
 
 export default function Tab() {  
   const slideAnim = useRef(new Animated.Value(1000)).current
@@ -41,6 +42,7 @@ export default function Tab() {
   return (
       <Animated.View style={[styles.container, { transform: [{ translateX: slideAnim }] }]}>
         <UserInfo />
+        <PrivacyPolicyLink />
         <View style={styles.spacer} />
         <DeleteAccountButton onPress={() => setVisible(true)} />
         <WithModal visible={visible} onClose={() => !deleting && setVisible(false)}>
