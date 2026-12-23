@@ -4,7 +4,7 @@ import * as SecureStore from 'expo-secure-store'
 
 import { refreshEndpoint, signInEndpoint, signUpEndpoint, signOutEndpoint } from '../consts/api'
 import { handleError, RefreshTokenFailedError } from './errorHandler'
-import { router } from 'expo-router'
+import { router, type Href } from 'expo-router'
 import { useCurrentUserStore } from '@/stores/useCurrentUserStore'
 import { useUsersStore } from '@/stores/useUsersStore'
 
@@ -107,7 +107,7 @@ export const signOut = async (username: string | null, refreshToken: string | nu
 	}
 }
 
-export const handleSignOut = async () => {
+export const handleSignOut = async (redirectTo: Href = '/') => {
 	const { refreshToken, accessToken } = await fetchUserCredentials()
 	try {
 		refreshToken && accessToken && await removeAuthTokens()
@@ -115,7 +115,7 @@ export const handleSignOut = async () => {
 		useCurrentUserStore.getState().setPhoto('')
 		useCurrentUserStore.getState().setUsername('')
 		useUsersStore.getState().setUsers([])
-		router.push('/')
+		router.replace(redirectTo)
 	}
 	catch (err) {
 		handleError(err, 'Failed to fully complete the sign out process. Please restart the app.')
