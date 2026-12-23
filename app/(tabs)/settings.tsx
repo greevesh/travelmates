@@ -21,7 +21,7 @@ export default function Tab() {
     setDeleting(true)
     try {
       await withAuthRetry((headers) => axios.delete(currentUserEndpoint, { headers }))
-      await handleSignOut()
+      await handleSignOut('/account-deleted')
       setVisible(false)
     } catch (err) {
         handleError(err, 'Failed to delete account. Please try again.')
